@@ -39,6 +39,10 @@ h1{font-size:28px;margin:0}
 .sdot{display:inline-block;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}
 .step{display:flex;align-items:center;gap:10px}.step b{min-width:52px;text-align:center;color:var(--txt);font-size:18px}
 .step button{min-width:52px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--txt);font-size:22px;font-weight:700}
+.nrow{display:flex;gap:10px;margin-top:12px;align-items:stretch}.nrow .btn{flex:1;min-width:0;white-space:nowrap;font-size:17px;padding:0 8px}
+.nstep{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--btn);overflow:hidden;flex:none}
+.nstep button{width:48px;height:100%;min-height:56px;border:0;background:none;color:var(--txt);font-size:24px;font-weight:700}.nstep button:active{background:var(--btnA)}
+.nstep b{min-width:54px;text-align:center;font-size:18px;color:var(--txt)}
 .sw button.sel{border-color:var(--sel)}
 .sw button{box-shadow:inset 0 0 0 1px #0002}
 .vs{position:relative;width:78px;height:250px;border-radius:26px;background:var(--track);touch-action:none;flex:none;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
@@ -141,7 +145,7 @@ h1{font-size:28px;margin:0}
 if(!on)return;window.TLED_DEMO=true;try{localStorage.setItem('tled_demo','1')}catch(e){}
 const now=new Date();
 const D={online:true,inet:true,remote:true,connected:false,name:'',msg:'Демо-режим: натисніть «Шукати контролери»',saved:'',proto:1,env:0,
-clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,fw:'v20 (демо)',wifi:{ssid:'iPhone DM',open:false,rssi:-58,inet:true,openNets:true,nets:['iPhone DM','Дім']},up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
+clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,pAct:-2,fw:'v20.1 (демо)',pForce:-1,wifi:{ssid:'iPhone DM',open:false,rssi:-58,inet:true,openNets:true,nets:['iPhone DM','Дім']},up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
 const L={power:1,color:'ffffff',bri:100,fx:0};
 const DEV=[{name:'LEDCAR-01-03BD',addr:'26:03:13:a0:03:bd',rssi:-58},{name:'ELK-BLEDOM',addr:'be:ef:00:12:34:56',rssi:-79}];
 const upd=()=>setTimeout(()=>{if(typeof poll==='function')poll()},30);
@@ -163,8 +167,10 @@ else if(p==='/night'){if('b' in a){D.nightBri=+a.b;if(D.night)D.bri=D.nightBri}i
  L.bri=D.bri;L.power=D.pw;show('нічне світло '+(D.night?'увімк. '+D.nightBri+'%':'вимк.'))}
 else if(p==='/preset'){const m={on:'pOn',ds:'pDs',ns:'pNs',dc:'pDc',db:'pDb',nc:'pNc',nb:'pNb',fade:'pFade',wel:'pWel'};let any=false;
  for(const k in m)if(k in a){any=true;D[m[k]]=['dc','nc'].includes(k)?a[k]:(['on','fade','wel'].includes(k)?a[k]==='1':+a[k])}
+ if('force' in a){const k=+a.force;D.pForce=k;D.pAct=k;D.col=k?D.pNc:D.pDc;D.bri=k?D.pNb:D.pDb;D.fx=0;D.pw=1;L.color=D.col;L.bri=D.bri;L.fx=0;L.power=1;show(k?'нічний режим зараз':'денний режим зараз');return}
  if(!['on','ds','ns','dc','nc','db','nb','apply'].some(k=>k in a)){show('налаштування збережено');return}
- const cm=D.clock;D.pCur=(D.pDs<D.pNs?(cm>=D.pDs&&cm<D.pNs):(cm>=D.pDs||cm<D.pNs))?0:1;const c=D.pCur?D.pNc:D.pDc,b=D.pCur?D.pNb:D.pDb;D.col=c;D.bri=b;D.fx=0;L.color=c;L.bri=b;L.fx=0;
+ D.pForce=-1;
+ const cm=D.clock;D.pCur=(D.pDs<D.pNs?(cm>=D.pDs&&cm<D.pNs):(cm>=D.pDs||cm<D.pNs))?0:1;D.pAct=D.pCur;const c=D.pCur?D.pNc:D.pDc,b=D.pCur?D.pNb:D.pDb;D.col=c;D.bri=b;D.fx=0;L.color=c;L.bri=b;L.fx=0;
  show(any?'налаштування режимів збережено':'повернення до поточного режиму')}
 else if(p==='/log'){setTimeout(()=>{if(window.TLED.onLog)TLED.onLog({lines:['12s  Підключено до контролера','13s  Привітальне світло','40s  MQTT: плата на зв\'язку із сайтом','3600s  Увімкнено нічний режим']})},600)}
 else if(p==='/wifi'){const W=D.wifi;if('add' in a){W.nets=W.nets.filter(x=>x!==a.add);W.nets.push(a.add);show('мережу «'+a.add+'» збережено'+(a.pe?' (пароль зашифровано)':''))}
@@ -176,7 +182,7 @@ else if(p==='/cmd'){const k=Object.keys(a)[0],v=a[k];
 else if(p!=='/time'&&p!=='/status'&&p!=='/ping')show(u)}
 const realFetch=window.fetch.bind(window);
 window.fetch=function(u,o){if(typeof u==='string'&&u.charAt(0)==='/'){
- if(u.indexOf('/status')===0){D.clock=new Date().getHours()*60+new Date().getMinutes();return Promise.resolve(new Response(JSON.stringify(D),{status:200,headers:{'Content-Type':'application/json'}}))}
+ if(u.indexOf('/status')===0){if(D.pAct===-2)D.pAct=D.pCur;D.clock=new Date().getHours()*60+new Date().getMinutes();return Promise.resolve(new Response(JSON.stringify(D),{status:200,headers:{'Content-Type':'application/json'}}))}
  handle(u);return Promise.resolve(new Response('ok'))}return realFetch(u,o)};
 window.TLED={sign:null,hmac:async m=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('demo'),{name:'HMAC',hash:'SHA-256'},false,['sign']);return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(m)))).map(x=>x.toString(16).padStart(2,'0')).join('')},send:(u)=>{handle(u);return Promise.resolve('demo')},age:()=>2,onLog:null,state:()=>D,hasPass:()=>true,setPass:()=>{},clear:()=>{},
  logout:()=>{try{localStorage.removeItem('tled_demo')}catch(e){}location.href=location.pathname},onState:null};
@@ -363,8 +369,7 @@ window.addEventListener('load',connect);
 <div class="vcol"><div class="vs" id="hue"></div><span id="prev"></span>Відтінок</div>
 <div style="flex:1;min-width:0">
 <div class="row"><button class="btn tog" id="pwOn" onclick="pw(1)">Увімкнути</button><button class="btn tog" id="pwOff" onclick="pw(0)">Вимкнути</button></div>
-<div class="row" style="margin-top:12px"><button class="btn tog" id="nBtn" onclick="nightT()">🌙 Нічне світло</button></div>
-<div class="lbl" style="margin-top:10px"><span>Яскравість нічного світла:</span><span class="step"><button onclick="nb(-5)">−</button><b id="nbv">10%</b><button onclick="nb(5)">+</button></span></div>
+<div class="row" style="margin-top:12px"><button class="btn tog" id="fz0" onclick="pForce(0)">☀️ Денний зараз</button><button class="btn tog" id="fz1" onclick="pForce(1)">🌙 Нічний зараз</button></div>
 <div class="lbl" style="margin-top:14px"><span>Вимкнути через:</span><span id="tmr">таймер вимкнено</span></div>
 <div class="row tmrow" style="margin-top:8px"><button class="btn tog" id="tm15" onclick="timer(15)">15 хв</button><button class="btn tog" id="tm30" onclick="timer(30)">30 хв</button><button class="btn tog" id="tm60" onclick="timer(60)">60 хв</button><button class="btn" onclick="timer(0)">✕</button></div>
 </div></div></div>
@@ -435,7 +440,7 @@ let polling=false;
 async function poll(){if(polling)return;polling=true;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),4000);try{const s=await (await fetch('/status',{signal:ac.signal})).json();last=s;if(s.connected&&!wasConn)wantConn=false;wasConn=s.connected;render();
 $('dot').classList.toggle('on',s.connected);$('stt').textContent=s.connected?'Підключено':'Не підключено';
 $('info').innerHTML=(s.connected?'Пристрій: <b>'+esc(s.name)+'</b>':esc(s.msg))+'<br>Вибір пристрою: '+(s.saved?'вручну ('+esc(s.saved)+')':'автоматично (ELK / LEDCAR)');
-setFx(s.proto);preFill(s);uiState();$('clk').textContent=s.clock>=0?('Годинник плати: '+hm(s.clock)+(s.pOn&&s.pCur>=0?' · зараз діє '+(s.pCur?'🌙 нічний':'☀️ денний')+' режим':'')):'Годинник: невідомий — відкрийте цю сторінку, щоб передати час';$('tmr').textContent=s.timer?('вимкнеться через '+s.timer+' хв'):'таймер вимкнено';$('envrow').style.display=(s.connected&&s.proto==1)?'block':'none';$('env0').classList.toggle('pri',s.env==0);$('env1').classList.toggle('pri',s.env==1);
+setFx(s.proto);preFill(s);uiState();$('clk').textContent=s.clock>=0?('Годинник плати: '+hm(s.clock)+(s.pAct>=0?' · зараз діє '+(s.pAct?'🌙 нічний':'☀️ денний')+' режим'+(s.pForce>=0?' (вручну, до наступного перемикання)':''):'')):'Годинник: невідомий — відкрийте цю сторінку, щоб передати час';$('tmr').textContent=s.timer?('вимкнеться через '+s.timer+' хв'):'таймер вимкнено';$('envrow').style.display=(s.connected&&s.proto==1)?'block':'none';$('env0').classList.toggle('pri',s.env==0);$('env1').classList.toggle('pri',s.env==1);
 $('list').innerHTML=s.devices.map(d=>'<div class="dev"><div>'+esc(d.name)+'<div class="small">'+esc(d.addr)+' · '+d.rssi+' dBm</div></div><button class="btn" style="flex:0 0 150px" onclick="get(\'/select?addr='+encodeURIComponent(d.addr)+'\')">Обрати</button></div>').join('');
 }catch(e){$('cmsg').textContent='Немає зв\'язку з ESP32. Перевірте, що ви в мережі Tesla-LED.';$('stt').textContent='Немає зв\'язку з ESP32';$('dot').classList.remove('on')}finally{clearTimeout(to);polling=false}}
 
@@ -511,13 +516,12 @@ let nbT=null;function nb(d){const s=ST();let v=Math.max(5,Math.min(100,(+(s.nigh
 $('nbv').textContent=v+'%';clearTimeout(nbT);nbT=setTimeout(()=>{if(last&&last.nightBri!==undefined)get('/night?b='+v);else if(LOC.night)cmd('bri',v)},400);if(ST().night){sBri.set(v);$('briv').textContent=v+'%'}}
 function fxN(f){const x=(curProto==1?FX2:FX).find(e=>e[0]==f);return x?x[1]:''}
 function uiState(){const s=ST(),on=s.pw===1||s.pw===true;
-$('pwOn').classList.toggle('on',s.pw===1);$('pwOff').classList.toggle('on',s.pw===0);$('nBtn').classList.toggle('on',!!s.night&&s.pw!==0);
-$('nbv').textContent=(s.nightBri||LOC.nightBri)+'%';
+$('pwOn').classList.toggle('on',s.pw===1);$('pwOff').classList.toggle('on',s.pw===0);[0,1].forEach(k=>$('fz'+k).classList.toggle('on',s.pw!==0&&s.pAct===k));
 const tl=(last&&last.timer)?(s.tlen||LOC.tlen):0;[15,30,60].forEach(m=>$('tm'+m).classList.toggle('on',tl===m));
 document.querySelectorAll('#fx .btn').forEach(b=>b.classList.toggle('on',s.fx>0&&+b.dataset.fx===+s.fx&&s.pw!==0));
 if(s.col&&!s.fx)document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('sel',b.dataset.c===s.col));
 if(s.pw!==undefined&&s===last&&Date.now()-lastTouch>4000){if(s.bri&&sBri.value!==s.bri){sBri.set(s.bri);$('briv').textContent=s.bri+'%'}if(s.spd&&sSpd.value!==s.spd){sSpd.set(s.spd);$('spv').textContent=s.spd+'%'}}
-$('sumPw').innerHTML=s.pw===0?'вимкнено':(s.pw===1?(s.night?'🌙 нічне '+(s.nightBri||LOC.nightBri)+'%':'увімкнено · '+(s.bri||cur.bri)+'%'):'')+(tl?' · ⏱ '+(last.timer)+' хв':'');
+$('sumPw').innerHTML=s.pw===0?'вимкнено':(s.pw===1?('увімкнено · '+(s.bri||cur.bri)+'%'):'')+(tl?' · ⏱ '+(last.timer)+' хв':'');
 $('sumFx').textContent=s.fx>0&&s.pw!==0?fxN(s.fx):'';
 const c=s.col||cur.color;$('sumHue').innerHTML=(s.fx>0?'':'<span class="sdot" style="background:#'+c+'"></span>#'+c);
 }
@@ -550,11 +554,13 @@ function pPick(k,c){pRead();PF.c[k]=c;pEdit=true;pShow();pPrev(k);$('pMsg').text
 let pbT=null;function pBri(k,d){pRead();PF.b[k]=Math.max(5,Math.min(100,PF.b[k]+d));pEdit=true;pShow();clearTimeout(pbT);pbT=setTimeout(()=>pPrev(k),300)}
 function pSave(){pRead();get('/preset?ds='+PF.t[0]+'&ns='+PF.t[1]+'&dc='+PF.c[0]+'&db='+PF.b[0]+'&nc='+PF.c[1]+'&nb='+PF.b[1]);
 pEdit=false;$('pMsg').textContent='Збережено в пам\'ять плати. Підсвітка повертається до поточного режиму.'}
+function pForce(k){if(last&&last.pDs===undefined){$('pMsg').textContent='Ця кнопка працює з прошивкою v20.';return}LOC.t=0;get('/preset?force='+k);
+const f=$('fz'+k);f.classList.add('on');$('fz'+(1-k)).classList.remove('on')}
 function pCancel(){pEdit=false;pLoaded=false;if(last)preFill(last);get('/preset?apply=1');$('pMsg').textContent='Зміни скасовано.'}
 function preFill(s){if(s.pDs===undefined){$('pMsg').textContent='Ця функція працює з прошивкою v19.';return}
 if(Date.now()-optEdit>5000){PF.on=!!s.pOn;PF.fade=!!s.pFade;PF.wel=!!s.pWel}
 if(!pEdit){PF.t=[s.pDs,s.pNs];PF.c=[s.pDc,s.pNc];PF.b=[s.pDb,s.pNb]}pShow();
-[0,1].forEach(k=>$('pb'+k).classList.toggle('now',s.pOn&&s.pCur===k))}
+[0,1].forEach(k=>$('pb'+k).classList.toggle('now',s.pAct===k))}
 pShow();
 // ================= НОВІ ІГРИ (тільки на сайті) =================
 const XG={tetris:'gTetris',break:'gBreak',flap:'gFlap',inv:'gInv','2048':'g2048',mines:'gMines',memo:'gMemo',ttt:'gTtt',c4:'gC4',react:'gReact'};
