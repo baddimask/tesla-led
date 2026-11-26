@@ -33,7 +33,7 @@ h1{font-size:28px;margin:0}
 .pbox{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}.pbox.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:18px}
 .ptime{font-size:18px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--btn);color:var(--txt)}
-.pchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}.pchips button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--txt);font-size:14px}.pchips button i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.pchips button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.pchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}.pchips button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--txt);font-size:14px}.pchips button .dots{display:flex;gap:3px}.pchips button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.pchips button small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pchips button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .ptimes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.ptimes label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}.ptimes .ptime{width:100%;box-sizing:border-box;min-width:0}
 .pprev{height:34px;border-radius:10px;margin-bottom:10px;box-shadow:inset 0 0 0 1px #0002}
 .psw{display:grid;grid-template-columns:repeat(7,minmax(0,46px));justify-content:space-between;gap:6px;margin-bottom:10px}.psw button{aspect-ratio:1;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #0003;padding:0}.psw button.sel{border-color:var(--sel)}
@@ -147,7 +147,7 @@ h1{font-size:28px;margin:0}
 if(!on)return;window.TLED_DEMO=true;try{localStorage.setItem('tled_demo','1')}catch(e){}
 const now=new Date();
 const D={online:true,inet:true,remote:true,connected:false,name:'',msg:'Демо-режим: натисніть «Шукати контролери»',saved:'',proto:1,env:0,
-clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pNsel:0,pNcs:['e30b5c','ff9000','0080ff','00ff00','8000ff'],pNbs:[25,20,20,15,20],pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,pAct:-2,fw:'v21 (демо)',pForce:-1,wifi:{ssid:'iPhone DM',open:false,rssi:-58,inet:true,openNets:true,nets:['iPhone DM','Дім']},up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
+clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pSel:0,pre:[['0000ff',100,'e30b5c',25,480,990],['ffb070',100,'ff9000',25,480,990],['00ffff',100,'0080ff',25,480,990],['00ff00',100,'00ffff',25,480,990],['ff00ff',100,'8000ff',25,480,990]],pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,pAct:-2,fw:'v21 (демо)',pForce:-1,wifi:{ssid:'iPhone DM',open:false,rssi:-58,inet:true,openNets:true,nets:['iPhone DM','Дім']},up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
 const L={power:1,color:'ffffff',bri:100,fx:0};
 const DEV=[{name:'LEDCAR-01-03BD',addr:'26:03:13:a0:03:bd',rssi:-58},{name:'ELK-BLEDOM',addr:'be:ef:00:12:34:56',rssi:-79}];
 const upd=()=>setTimeout(()=>{if(typeof poll==='function')poll()},30);
@@ -167,11 +167,12 @@ else if(p==='/sched'){const i=+a.i,r=D.sch[i];if(!r)return;if('del' in a){D.sch[
  if('on' in a)r[0]=+a.on;if('d' in a)r[1]=+a.d;if('m' in a)r[2]=+a.m;if('a' in a)r[3]=+a.a;if('c' in a)r[4]=a.c;if('b' in a)r[5]=+a.b;if('f' in a)r[6]=+a.f;show('розклад: правило '+(i+1)+' збережено')}}
 else if(p==='/night'){if('b' in a){D.nightBri=+a.b;if(D.night)D.bri=D.nightBri}if('on' in a){const on=a.on==='1';if(on&&!D.night){D.pre=D.bri;D.night=true;D.pw=1;D.bri=D.nightBri}else if(!on&&D.night){D.night=false;D.bri=D.pre||100}}
  L.bri=D.bri;L.power=D.pw;show('нічне світло '+(D.night?'увімк. '+D.nightBri+'%':'вимк.'))}
-else if(p==='/preset'){const m={on:'pOn',ds:'pDs',ns:'pNs',dc:'pDc',db:'pDb',fade:'pFade',wel:'pWel'};let any=false;
- const ni='ni' in a?+a.ni:D.pNsel;if('nsel' in a){D.pNsel=+a.nsel;any=true}if('nc' in a){D.pNcs[ni]=a.nc;any=true}if('nb' in a){D.pNbs[ni]=+a.nb;any=true}D.pNc=D.pNcs[D.pNsel];D.pNb=D.pNbs[D.pNsel];
+else if(p==='/preset'){const m={on:'pOn',fade:'pFade',wel:'pWel'};let any=false;
+ if('psel' in a){D.pSel=+a.psel;any=true}const pi='pi' in a?+a.pi:D.pSel,q=D.pre[pi],ix={dc:0,db:1,nc:2,nb:3,ds:4,ns:5};for(const k in ix)if(k in a){q[ix[k]]=['dc','nc'].includes(k)?a[k]:+a[k];any=true}
+ const Q=D.pre[D.pSel];D.pDc=Q[0];D.pDb=Q[1];D.pNc=Q[2];D.pNb=Q[3];D.pDs=Q[4];D.pNs=Q[5];
  for(const k in m)if(k in a){any=true;D[m[k]]=['dc','nc'].includes(k)?a[k]:(['on','fade','wel'].includes(k)?a[k]==='1':+a[k])}
  if('force' in a){const k=+a.force;D.pForce=k;D.pAct=k;D.col=k?D.pNc:D.pDc;D.bri=k?D.pNb:D.pDb;D.fx=0;D.pw=1;L.color=D.col;L.bri=D.bri;L.fx=0;L.power=1;show(k?'нічний режим зараз':'денний режим зараз');return}
- if('keep' in a||!['on','ds','ns','dc','nc','db','nb','nsel','apply'].some(k=>k in a)){show('налаштування збережено');return}
+ if('keep' in a||!['on','ds','ns','dc','nc','db','nb','psel','apply'].some(k=>k in a)){show('налаштування збережено');return}
  D.pForce=-1;
  const cm=D.clock;D.pCur=(D.pDs<D.pNs?(cm>=D.pDs&&cm<D.pNs):(cm>=D.pDs||cm<D.pNs))?0:1;D.pAct=D.pCur;const c=D.pCur?D.pNc:D.pDc,b=D.pCur?D.pNb:D.pDb;D.col=c;D.bri=b;D.fx=0;L.color=c;L.bri=b;L.fx=0;
  show(any?'налаштування режимів збережено':'повернення до поточного режиму')}
@@ -379,21 +380,14 @@ window.addEventListener('load',connect);
 <div class="card" data-f="fx"><h2>Ефекти <span class="sum" id="sumFx" hidden></span></h2>
 <div class="vrow"><div class="fx" id="fx" style="flex:1"></div><div class="vcol"><div class="vs" id="spd"></div><b id="spv" style="color:var(--txt)">50%</b>Швидкість</div></div></div>
 
-<div class="card" id="optCard" style="grid-column:1/-1"><h2>Додаткові налаштування</h2>
-<div class="small" id="clk">Годинник: …</div>
-<label class="chk"><input type="checkbox" id="pFade" onchange="pOpt()"> Плавний перехід між денним і нічним (2 хв)</label>
-<label class="chk"><input type="checkbox" id="pWel" onchange="pOpt()"> Привітальне світло: коли плата вмикається, підсвітка плавно розгоряється</label>
-<div class="small" id="optMsg">Ці перемикачі зберігаються одразу.</div>
-<div class="small" style="margin-top:14px"><a href="/update" id="updLink" style="color:var(--acc)">Оновлення прошивки →</a></div>
-</div>
 <div class="card" id="preCard" style="grid-column:1/-1"><h2>Денний і нічний режим <span id="sumHue" hidden></span><span id="sumEve" hidden></span></h2>
+<div class="small" style="margin:2px 0 8px">Пресет (кожен — свій денний і нічний колір, яскравість і час):</div><div class="pchips" id="pChips"></div>
 <div class="pgrid">
 <div class="pbox" id="pb0"><div class="phead"><b>☀️ Денний</b><span class="small" id="pDayT"></span></div>
 <div class="pprev" id="pv0"></div><div class="psw" id="ps0"></div>
 <div class="lbl"><span>Яскравість</span><span class="step"><button onclick="pBri(0,-5)">−</button><b id="pbv0">100%</b><button onclick="pBri(0,5)">+</button></span></div></div>
 <div class="pbox" id="pb1"><div class="phead"><b>🌙 Нічний</b></div>
 <div class="ptimes"><label>Вмикати о<input type="time" id="pT1" class="ptime" onchange="pTime()"></label><label>Вимикати о<input type="time" id="pT0" class="ptime" onchange="pTime()"></label></div>
-<div class="small" style="margin-bottom:6px">Нічна палітра:</div><div class="pchips" id="pChips"></div>
 <div class="pprev" id="pv1"></div><div class="psw" id="ps1"></div>
 <div class="lbl"><span>Яскравість</span><span class="step"><button onclick="pBri(1,-5)">−</button><b id="pbv1">25%</b><button onclick="pBri(1,5)">+</button></span></div></div>
 </div>
@@ -401,6 +395,13 @@ window.addEventListener('load',connect);
 <div class="lbl" style="margin-top:12px"><span>Перемикати за часом автоматично:</span></div>
 <div class="row" style="margin-top:8px"><button class="btn tog" id="pAuto1" onclick="pAuto(1)">Увімкнути</button><button class="btn tog" id="pAuto0" onclick="pAuto(0)">Вимкнути</button></div>
 <div class="small" id="pMsg" style="margin-top:10px">Усі зміни зберігаються в плату одразу. Торкніться кольору — підсвітка на кілька секунд покаже, як це виглядатиме.</div>
+</div>
+<div class="card" id="optCard" style="grid-column:1/-1"><h2>Додаткові налаштування</h2>
+<div class="small" id="clk">Годинник: …</div>
+<label class="chk"><input type="checkbox" id="pFade" onchange="pOpt()"> Плавний перехід між денним і нічним (2 хв)</label>
+<label class="chk"><input type="checkbox" id="pWel" onchange="pOpt()"> Привітальне світло: коли плата вмикається, підсвітка плавно розгоряється</label>
+<div class="small" id="optMsg">Ці перемикачі зберігаються одразу.</div>
+<div class="small" style="margin-top:14px"><a href="/update" id="updLink" style="color:var(--acc)">Оновлення прошивки →</a></div>
 </div>
 </div>
 <div class="cbar"><div class="sw" id="sw"></div></div>
@@ -545,38 +546,37 @@ function syncTime(){const d=new Date();fetch('/time?m='+(d.getHours()*60+d.getMi
 syncTime();setInterval(syncTime,600000);
 // ---- денний / нічний режим (пресети). Значення зберігає плата у своїй пам'яті
 const PCOL=['0000ff','0080ff','00ffff','00ff00','ffff00','ff9000','ff4000','ff0000','e30b5c','ff0060','ff00ff','8000ff','ffffff','ffb070'];
-const PF={on:true,t:[480,990],c:['0000ff','e30b5c'],b:[100,25],fade:true,wel:true,ns:0,nc:['e30b5c','ff9000','0080ff','00ff00','8000ff'],nb:[25,20,20,15,20]};let pEdit=0,pLoaded=false;
-const PNAME=['Малина','Бурштин','Океан','Смарагд','Лаванда'];
+const PF={on:true,t:[480,990],c:['0000ff','e30b5c'],b:[100,25],fade:true,wel:true,ps:0,pre:[['0000ff',100,'e30b5c',25,480,990],['ffb070',100,'ff9000',25,480,990],['00ffff',100,'0080ff',25,480,990],['00ff00',100,'00ffff',25,480,990],['ff00ff',100,'8000ff',25,480,990]]};let pEdit=0,pLoaded=false;
+const PNAME=['Класика','Тепло','Океан','Ліс','Неон'];
 PCOL.forEach(c=>[0,1].forEach(k=>{const b=document.createElement('button');b.style.background='#'+c;b.dataset.c=c;b.onclick=()=>pPick(k,c);$('ps'+k).appendChild(b)}));
-PNAME.forEach((n,i)=>{const b=document.createElement('button');b.id='pc'+i;b.innerHTML='<i></i><span>'+(i+1)+'</span><small></small>';b.title=n;b.onclick=()=>pSel(i);$('pChips').appendChild(b)});
-function pSync(){PF.c[1]=PF.nc[PF.ns];PF.b[1]=PF.nb[PF.ns]}
+PNAME.forEach((n,i)=>{const b=document.createElement('button');b.id='pc'+i;b.innerHTML='<span class="dots"><i></i><i></i></span><b>'+(i+1)+'</b><small>'+n+'</small>';b.onclick=()=>pSel(i);$('pChips').appendChild(b)});
+function pSync(){const q=PF.pre[PF.ps];PF.c=[q[0],q[2]];PF.b=[q[1],q[3]];PF.t=[q[4],q[5]]}
 function pShow(){pSync();$('pFade').checked=PF.fade;$('pWel').checked=PF.wel;$('pAuto1').classList.toggle('on',PF.on);$('pAuto0').classList.toggle('on',!PF.on);
 [0,1].forEach(k=>{$('pT'+k).value=hm(PF.t[k]);$('pv'+k).style.background='#'+PF.c[k];$('pbv'+k).textContent=PF.b[k]+'%';
 document.querySelectorAll('#ps'+k+' button').forEach(b=>b.classList.toggle('sel',b.dataset.c===PF.c[k]))});
-PF.nc.forEach((c,i)=>{const b=$('pc'+i);b.querySelector('i').style.background='#'+c;b.querySelector('small').textContent=PF.nb[i]+'%';b.classList.toggle('on',i===PF.ns)});
+PF.pre.forEach((q,i)=>{const b=$('pc'+i),d=b.querySelectorAll('i');d[0].style.background='#'+q[0];d[1].style.background='#'+q[2];b.classList.toggle('on',i===PF.ps)});
 $('pDayT').textContent='з '+hm(PF.t[0])+' до '+hm(PF.t[1]);
-$('pRange').textContent=PF.on?'☀️ Денний: з '+hm(PF.t[0])+' до '+hm(PF.t[1])+' · 🌙 Нічний: з '+hm(PF.t[1])+' до '+hm(PF.t[0]):'Автоматичне перемикання вимкнено — режими вмикаються лише кнопками «Денний/Нічний зараз».'}
-function pRead(){PF.t=[mm($('pT0').value),mm($('pT1').value)]}
+$('pRange').textContent=PF.on?'Пресет «'+PNAME[PF.ps]+'» · ☀️ Денний: з '+hm(PF.t[0])+' до '+hm(PF.t[1])+' · 🌙 Нічний: з '+hm(PF.t[1])+' до '+hm(PF.t[0]):'Автоматичне перемикання вимкнено — режими вмикаються лише кнопками «Денний/Нічний зараз».'}
+function pRead(){const q=PF.pre[PF.ps];q[4]=mm($('pT0').value);q[5]=mm($('pT1').value);pSync()}
 let optEdit=0;function pOpt(){PF.fade=$('pFade').checked;PF.wel=$('pWel').checked;optEdit=Date.now();
 const id=(window.event&&event.target&&event.target.id)||'';get('/preset?'+(id==='pWel'?'wel='+(PF.wel?1:0):'fade='+(PF.fade?1:0)));$('optMsg').textContent='✓ Збережено';setTimeout(()=>$('optMsg').textContent='Ці перемикачі зберігаються одразу.',2000)}
 function pOld(){if(last&&last.pDs===undefined){$('pMsg').textContent='Ця функція працює з прошивкою v19.';return true}return false}
 function pAuto(on){if(pOld())return;PF.on=!!on;optEdit=Date.now();pShow();get('/preset?on='+(on?1:0));$('pMsg').textContent=on?'✓ Автоматичне перемикання увімкнено.':'✓ Автоматичне перемикання вимкнено.'}
 function pTime(){if(pOld())return;pRead();if(PF.t[0]===PF.t[1]){$('pMsg').textContent='Початок і кінець ночі не можуть збігатися.';return}pEdit=Date.now();pShow();
-get('/preset?ds='+PF.t[0]+'&ns='+PF.t[1]);$('pMsg').textContent='✓ Нічний режим тепер з '+hm(PF.t[1])+' до '+hm(PF.t[0])+' — збережено.'}
+get('/preset?pi='+PF.ps+'&ds='+PF.t[0]+'&ns='+PF.t[1]);$('pMsg').textContent='✓ Нічний режим тепер з '+hm(PF.t[1])+' до '+hm(PF.t[0])+' — збережено.'}
 let pSv=null,pQ={};
 function pPrev(k){cmd('power',1);cmd('color',PF.c[k]);cmd('bri',PF.b[k])}
 function pStore(q,k){if(pOld())return;Object.assign(pQ,q);pEdit=Date.now();clearTimeout(pSv);pSv=setTimeout(()=>{const s=Object.keys(pQ).map(x=>x+'='+pQ[x]).join('&');pQ={};get('/preset?keep=1&'+s)},600);
-$('pMsg').textContent='✓ Збережено. Так виглядатиме '+(k?'нічний («'+PNAME[PF.ns]+'»)':'денний')+' режим — за 8 с підсвітка повернеться до поточного.'}
-function pPick(k,c){if(k){PF.nc[PF.ns]=c;pStore({ni:PF.ns,nc:c},1)}else{PF.c[0]=c;pStore({dc:c},0)}pShow();pPrev(k)}
-let pbT=null;function pBri(k,d){if(k){PF.nb[PF.ns]=Math.max(5,Math.min(100,PF.nb[PF.ns]+d));pStore({ni:PF.ns,nb:PF.nb[PF.ns]},1)}else{PF.b[0]=Math.max(5,Math.min(100,PF.b[0]+d));pStore({db:PF.b[0]},0)}
+$('pMsg').textContent='✓ Збережено в пресет «'+PNAME[PF.ps]+'». Так виглядатиме '+(k?'нічний':'денний')+' режим — за 8 с підсвітка повернеться до поточного.'}
+function pPick(k,c){const q=PF.pre[PF.ps];q[k?2:0]=c;pStore(k?{pi:PF.ps,nc:c}:{pi:PF.ps,dc:c},k);pShow();pPrev(k)}
+let pbT=null;function pBri(k,d){const q=PF.pre[PF.ps],j=k?3:1;q[j]=Math.max(5,Math.min(100,q[j]+d));pStore(k?{pi:PF.ps,nb:q[j]}:{pi:PF.ps,db:q[j]},k);
 pShow();clearTimeout(pbT);pbT=setTimeout(()=>pPrev(k),300)}
-function pSel(i){PF.ns=i;pShow();pStore({nsel:i},1);pPrev(1)}
+function pSel(i){if(pOld())return;PF.ps=i;pEdit=Date.now();pShow();get('/preset?psel='+i);$('pMsg').textContent='✓ Обрано пресет «'+PNAME[i]+'» — підсвітка перейшла на нього.'}
 function pForce(k){if(last&&last.pDs===undefined){$('pMsg').textContent='Ця кнопка працює з прошивкою v20.';return}LOC.t=0;get('/preset?force='+k);
 const f=$('fz'+k);f.classList.add('on');$('fz'+(1-k)).classList.remove('on')}
 function preFill(s){if(s.pDs===undefined){$('pMsg').textContent='Ця функція працює з прошивкою v19.';return}
 if(Date.now()-optEdit>5000){PF.on=!!s.pOn;PF.fade=!!s.pFade;PF.wel=!!s.pWel}
-if(Date.now()-pEdit>10000){PF.t=[s.pDs,s.pNs];PF.c[0]=s.pDc;PF.b[0]=s.pDb;
-if(s.pNcs){PF.nc=s.pNcs.slice();PF.nb=s.pNbs.slice();PF.ns=s.pNsel|0}else{PF.nc[0]=s.pNc;PF.nb[0]=s.pNb;PF.ns=0}}pShow();
+if(Date.now()-pEdit>10000){if(s.pre){PF.pre=s.pre.map(q=>q.slice());PF.ps=s.pSel|0}else{PF.pre[0]=[s.pDc,s.pDb,s.pNc,s.pNb,s.pDs,s.pNs];PF.ps=0}}pShow();
 [0,1].forEach(k=>$('pb'+k).classList.toggle('now',s.pAct===k))}
 pShow();
 // ================= НОВІ ІГРИ (тільки на сайті) =================
