@@ -141,7 +141,7 @@ h1{font-size:28px;margin:0}
 if(!on)return;window.TLED_DEMO=true;try{localStorage.setItem('tled_demo','1')}catch(e){}
 const now=new Date();
 const D={online:true,inet:true,remote:true,connected:false,name:'',msg:'Демо-режим: натисніть «Шукати контролери»',saved:'',proto:1,env:0,
-clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,fw:'v19 (демо)',up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
+clock:now.getHours()*60+now.getMinutes(),eveOn:false,eveFrom:1080,eveTo:360,eveBri:30,eveColor:'ff5a10',timer:0,pOn:true,pDs:480,pNs:990,pDc:'0000ff',pDb:100,pNc:'e30b5c',pNb:25,pFade:true,pWel:true,pCur:(now.getHours()*60+now.getMinutes()>=480&&now.getHours()*60+now.getMinutes()<990)?0:1,fw:'v20 (демо)',wifi:{ssid:'iPhone DM',open:false,rssi:-58,inet:true,openNets:true,nets:['iPhone DM','Дім']},up:3725,boots:7,rr:'увімкнення живлення',pw:1,col:'ffffff',bri:100,fx:0,spd:50,night:false,nightBri:10,tlen:0,devices:[],dow:now.getDay(),sch:[[1,127,450,2,'ffffff',60,1],[1,127,1380,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0],[0,0,0,0,'000000',0,0]]};
 const L={power:1,color:'ffffff',bri:100,fx:0};
 const DEV=[{name:'LEDCAR-01-03BD',addr:'26:03:13:a0:03:bd',rssi:-58},{name:'ELK-BLEDOM',addr:'be:ef:00:12:34:56',rssi:-79}];
 const upd=()=>setTimeout(()=>{if(typeof poll==='function')poll()},30);
@@ -167,6 +167,9 @@ else if(p==='/preset'){const m={on:'pOn',ds:'pDs',ns:'pNs',dc:'pDc',db:'pDb',nc:
  const cm=D.clock;D.pCur=(D.pDs<D.pNs?(cm>=D.pDs&&cm<D.pNs):(cm>=D.pDs||cm<D.pNs))?0:1;const c=D.pCur?D.pNc:D.pDc,b=D.pCur?D.pNb:D.pDb;D.col=c;D.bri=b;D.fx=0;L.color=c;L.bri=b;L.fx=0;
  show(any?'налаштування режимів збережено':'повернення до поточного режиму')}
 else if(p==='/log'){setTimeout(()=>{if(window.TLED.onLog)TLED.onLog({lines:['12s  Підключено до контролера','13s  Привітальне світло','40s  MQTT: плата на зв\'язку із сайтом','3600s  Увімкнено нічний режим']})},600)}
+else if(p==='/wifi'){const W=D.wifi;if('add' in a){W.nets=W.nets.filter(x=>x!==a.add);W.nets.push(a.add);show('мережу «'+a.add+'» збережено'+(a.pe?' (пароль зашифровано)':''))}
+ if('del' in a){W.nets=W.nets.filter(x=>x!==a.del);show('мережу видалено')}if('up' in a){const i=W.nets.indexOf(a.up);if(i>0){W.nets.splice(i,1);W.nets.splice(i-1,0,a.up)}show('пріоритет змінено')}
+ if('open' in a){W.openNets=a.open==='1';show('відкриті мережі: '+(W.openNets?'так':'ні'))}if('reconnect' in a)show('перепідключення')}
 else if(p==='/cmd'){const k=Object.keys(a)[0],v=a[k];
  if(k==='power')L.power=+v;else if(k==='color'){L.color=v;L.fx=0}else if(k==='bri')L.bri=+v;else if(k==='fx')L.fx=+v;if(k==='power'){D.pw=+v;if(!+v)D.night=false}else if(k==='color'){D.col=v;D.fx=0}else if(k==='bri'){D.bri=+v;D.night=false}else if(k==='fx')D.fx=+v;else if(k==='speed')D.spd=+v;
  show(({power:'живлення',color:'колір #',bri:'яскравість ',fx:'ефект ',speed:'швидкість '}[k]||k+'=')+v+(k==='power'?(v=='1'?' (увімк.)':' (вимк.)'):'')+(k==='bri'||k==='speed'?'%':''))}
@@ -175,7 +178,7 @@ const realFetch=window.fetch.bind(window);
 window.fetch=function(u,o){if(typeof u==='string'&&u.charAt(0)==='/'){
  if(u.indexOf('/status')===0){D.clock=new Date().getHours()*60+new Date().getMinutes();return Promise.resolve(new Response(JSON.stringify(D),{status:200,headers:{'Content-Type':'application/json'}}))}
  handle(u);return Promise.resolve(new Response('ok'))}return realFetch(u,o)};
-window.TLED={sign:null,send:(u)=>{handle(u);return Promise.resolve('demo')},age:()=>2,onLog:null,state:()=>D,hasPass:()=>true,setPass:()=>{},clear:()=>{},
+window.TLED={sign:null,hmac:async m=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('demo'),{name:'HMAC',hash:'SHA-256'},false,['sign']);return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(m)))).map(x=>x.toString(16).padStart(2,'0')).join('')},send:(u)=>{handle(u);return Promise.resolve('demo')},age:()=>2,onLog:null,state:()=>D,hasPass:()=>true,setPass:()=>{},clear:()=>{},
  logout:()=>{try{localStorage.removeItem('tled_demo')}catch(e){}location.href=location.pathname},onState:null};
 window.addEventListener('DOMContentLoaded',()=>{
  const h=document.querySelector('h1 .small');if(h)h.style.display='block';h.innerHTML='<b style="color:#f5a623">ДЕМО без плати</b> · <a href="#" onclick="TLED.logout();return false" style="color:var(--mut)">вийти з демо</a>';
@@ -198,6 +201,7 @@ const hx=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0'))
 async function getKey(){if(!key)key=await crypto.subtle.importKey('raw',enc(pass),{name:'HMAC',hash:'SHA-256'},false,['sign']);return key}
 async function sign(p){const t=Math.floor(Date.now()/1000),n=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);
 const body=t+'|'+n+'|'+p;return {n:n,msg:body+'|'+hx(await crypto.subtle.sign('HMAC',await getKey(),enc(body)))}}
+async function hmac(m){return hx(await crypto.subtle.sign('HMAC',await getKey(),enc(m)))}
 async function sendPath(p){if(!mc||!mc.connected||!pass)return null;const s=await sign(p);mc.publish(TC,s.msg);return s.n}
 function offline(msg){return {online:false,connected:false,name:'',msg:msg,saved:'',proto:0,env:0,clock:-1,timer:0,devices:[]}}
 function age(){if(!st||!st.online||!stRx)return null;let a=(Date.now()-stRx)/1000;if(st.ts)a=Math.max(a,Math.min(a+3600,Date.now()/1000-st.ts-15));return Math.max(0,a)}
@@ -207,7 +211,7 @@ const a=age(); if(u.indexOf('/status')===0){const s=(st&&st.online&&a!==null&&a<
   return Promise.resolve(new Response(JSON.stringify(s),{status:200,headers:{'Content-Type':'application/json'}}))}
  if(u.indexOf('/time')!==0)sendPath(u);else if(Date.now()-tSent>600000){tSent=Date.now();sendPath('/time')}return Promise.resolve(new Response('ok'))}
  return realFetch(u,o)};
-window.TLED={sign:sign,send:sendPath,state:()=>st,age:age,onLog:null,hasPass:()=>!!pass,
+window.TLED={sign:sign,hmac:hmac,send:sendPath,state:()=>st,age:age,onLog:null,hasPass:()=>!!pass,
  setPass:p=>{pass=p;key=null;try{localStorage.setItem('tled_pass',p)}catch(e){}},
  clear:()=>{pass=null;key=null;try{localStorage.removeItem('tled_pass')}catch(e){}},logout:()=>{TLED.clear();location.reload()},onState:null};
 function connect(){if(typeof mqtt==='undefined'){setTimeout(connect,1000);return}
@@ -258,6 +262,17 @@ window.addEventListener('load',connect);
 <button class="btn ck" data-k="1">1</button><button class="btn ck" data-k="2">2</button><button class="btn ck" data-k="3">3</button><button class="btn ck op" data-k="+">+</button>
 <button class="btn ck fn" data-k="neg">±</button><button class="btn ck" data-k="0">0</button><button class="btn ck" data-k=".">,</button><button class="btn ck pri" data-k="=">=</button>
 </div></div>
+<div class="card" id="cNet"><h2>Інтернет для плати (Wi-Fi)</h2>
+<div id="netNow" class="small">Чекаю на дані від плати…</div>
+<div id="netList"></div>
+<label class="chk"><input type="checkbox" id="netOpen" onchange="netOpenT()"> Підключатися до відкритих публічних мереж, коли збережених поруч немає</label>
+<div class="small">Відкриті мережі з входом через сторінку (кафе, ТЦ) плата перевіряє сама: якщо за хвилину інтернету немає — пропускає таку мережу.</div>
+<h2 style="margin-top:16px">Додати мережу</h2>
+<div class="row" style="flex-wrap:wrap"><input id="netS" class="inp" placeholder="Назва мережі (SSID)" style="flex:1 1 200px" autocomplete="off">
+<input id="netP" class="inp" type="password" placeholder="Пароль (порожньо — відкрита)" style="flex:1 1 200px" autocomplete="new-password"></div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="$('netP').type=$('netP').type==='password'?'text':'password'">👁 Показати пароль</button><button class="btn pri" onclick="netAdd()">＋ Зберегти мережу</button></div>
+<div id="netMsg" class="small" style="margin-top:8px">Пароль надсилається на плату зашифрованим вашим ключем.</div>
+<button class="btn" style="width:100%;margin-top:10px" onclick="netCmd('/wifi?reconnect=1','Плата шукає мережі заново…')">🔄 Перепідключитись</button></div>
 <div class="card" id="cBrd"><h2>Плата</h2><div id="brd" class="small"></div>
 <div class="row" style="margin-top:12px"><button class="btn" onclick="logGet()">🔄 Показати журнал</button><button class="btn" id="logCp" onclick="logCopy()">📋 Копіювати журнал</button></div>
 <pre id="logBox" class="logbox">Натисніть кнопку, щоб отримати останні 40 подій.</pre></div>
@@ -812,7 +827,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
 function openDash(){inDash=true;if(inGame)closeGame();['scrConn','scrCtl','scrGame'].forEach(i=>$(i).classList.add('hide'));
 $('scrDash').classList.remove('hide');['gameBtn','dashBtn','back'].forEach(i=>$(i).classList.add('hide'));
 
-wxLoad(false);rtLoad(false);calcRun();brdShow();try{localStorage.setItem('tled_scr','dash')}catch(e){}}
+wxLoad(false);rtLoad(false);calcRun();brdShow();netShow();try{localStorage.setItem('tled_scr','dash')}catch(e){}}
 function closeDash(){inDash=false;$('scrDash').classList.add('hide');['gameBtn','dashBtn'].forEach(i=>$(i).classList.remove('hide'));
 try{localStorage.setItem('tled_scr','main')}catch(e){}render()}
 {const og=openGame,cg=closeGame;
@@ -947,6 +962,27 @@ const t='Плата: '+(s.fw||'?')+' · працює '+upTxt(s.up)+' · пере
 let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
 if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
 b.textContent=ok?'✓ Скопійовано':'Не вдалося — виділіть текст вручну';setTimeout(()=>b.textContent='📋 Копіювати журнал',2000)}
+
+// ---- мережі Wi-Fi плати
+function bars(r){return r>=-55?'▂▄▆█':r>=-67?'▂▄▆':r>=-78?'▂▄':'▂'}
+let netOpenEdit=0;
+function netShow(){const s=TLED.state(),w=s&&s.wifi;if(!w){$('netNow').textContent=s&&s.online===false?'Плата зараз не на зв\'язку.':'Ця функція працює з прошивкою v20.';$('netList').innerHTML='';return}
+$('netNow').innerHTML=w.ssid?'Зараз: <b style="color:var(--txt)">'+esc(w.ssid)+'</b>'+(w.open?' (відкрита)':'')+' · сигнал '+bars(w.rssi)+' '+w.rssi+' дБм · '+(w.inet?'🟢 інтернет є':'🟠 без інтернету'):'Зараз ні до якої мережі не підключена — шукаю.';
+$('netList').innerHTML=(w.nets||[]).map((n,i)=>'<div class="dev"><div><b>'+(i+1)+'. '+esc(n)+'</b>'+(n===w.ssid?' <span class="small">· підключено</span>':'')+'</div><div class="row" style="flex:0 0 auto">'+
+(i?'<button class="mini" onclick="netCmd(\'/wifi?up='+encodeURIComponent(n).replace(/'/g,'%27')+'\',\'Пріоритет змінено\')">↑</button>':'')+
+'<button class="mini" onclick="if(confirm(\'Видалити мережу «'+esc(n).replace(/'/g,'’')+'»?\'))netCmd(\'/wifi?del='+encodeURIComponent(n).replace(/'/g,'%27')+'\',\'Мережу видалено\')">✕</button></div></div>').join('')||'<div class="small" style="margin-top:8px">Збережених мереж немає.</div>';
+if(Date.now()-netOpenEdit>5000)$('netOpen').checked=!!w.openNets}
+setInterval(()=>{if(inDash)netShow()},1500);
+function netCmd(p,msg){TLED.send(p);$('netMsg').textContent=msg+' — плата підтвердить за кілька секунд.'}
+function netOpenT(){netOpenEdit=Date.now();netCmd('/wifi?open='+($('netOpen').checked?1:0),$('netOpen').checked?'Відкриті мережі дозволено':'Відкриті мережі вимкнено')}
+async function netAdd(){const ss=$('netS').value.trim(),pw=$('netP').value;if(!ss){$('netMsg').textContent='Введіть назву мережі.';return}
+if(ss.length>32){$('netMsg').textContent='Назва задовга (максимум 32 символи).';return}
+if(pw&&pw.length<8){$('netMsg').textContent='Пароль Wi-Fi має бути щонайменше 8 символів.';return}
+let q='/wifi?add='+encodeURIComponent(ss);
+if(pw){const n=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),b=new TextEncoder().encode(pw);let hex='';
+for(let blk=0;blk*32<b.length;blk++){const ks=await TLED.hmac('wifi|'+n+'|'+blk);for(let i=0;i<32&&blk*32+i<b.length;i++){hex+=(b[blk*32+i]^parseInt(ks.substr(2*i,2),16)).toString(16).padStart(2,'0')}}
+q+='&pe='+hex+'&n='+n}
+netCmd(q,'Мережу «'+ss+'» надіслано');$('netS').value='';$('netP').value=''}
 // ---- вхід: пароль сайту (PBKDF2 + AES-GCM) розшифровує ключ керування платою; без пароля сайт закритий
 (function(){const L=$('login');if(TLED.hasPass()){L.classList.add('hide');return}
 const IV='y3bvKfMl3WaM7XEp',CT='2xuiRgkcrgpBSXRhPitoY+G32mnwGDaj',b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
